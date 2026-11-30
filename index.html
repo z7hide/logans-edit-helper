@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Logan's Edit Helper</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<div class="app" id="app">
+<main>
+  <div class="update" id="update" hidden>
+    <div><b>Logan's Edit Helper has an update</b><span id="updText"></span></div>
+    <button id="updNow" class="btn small light">Update now</button>
+  </div>
+
+  <div class="card top">
+    <div class="row1">
+      <div class="logo-wrap"><div class="logo"><span>L</span></div></div>
+      <div class="brand"><span class="b1">Logan's</span> <span class="b2">Edit Helper</span></div>
+      <span class="chip"><i class="dot"></i><span id="aeVer">AE 2026</span></span>
+    </div>
+    <div class="row2">
+      <button id="verPill" class="pill2" title="Check for updates"><span class="spark">&#10022;</span> <span id="verText">v1.1.0</span></button>
+      <span class="grow"></span>
+      <button id="mute" class="round" title="Sounds on/off" aria-label="Toggle sounds">&#9835;</button>
+      <button id="lookBtn" class="round" title="Look" aria-label="Open theme panel">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 100 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.8 1.8-1.8H17a4 4 0 004-4c0-4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg>
+      </button>
+      <button id="setBtn" class="round" title="Settings" aria-label="Open settings">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <h3 class="big">BUILD YOUR EDIT</h3>
+
+  <section class="card">
+    <div class="head"><span class="num">1</span><h2>Find your clips</h2><button id="scan" class="btn small">Scan timeline</button></div>
+    <p class="hint" id="clipHint">Open a comp, then scan. Tick the clips that should get your presets.</p>
+    <ul id="clips" class="list"></ul>
+  </section>
+
+  <section class="card">
+    <div class="head"><span class="num">2</span><h2>Pick presets</h2><button id="rescan" class="link">Rescan library</button></div>
+    <input id="search" type="search" placeholder="Search presets (type A for all starting with A)" autocomplete="off">
+    <div class="seg" id="mode"><button class="on" data-m="0">Starts with</button><button data-m="1">Contains</button></div>
+    <p class="hint" id="count"></p>
+    <ul id="presets" class="list tall"></ul>
+    <details>
+      <summary>Library folder</summary>
+      <input id="libpath" type="text" spellcheck="false">
+    </details>
+  </section>
+
+  <section class="card">
+    <div class="head"><span class="num">3</span><h2>Your order</h2><button id="clear" class="link">Clear</button></div>
+    <p class="hint" id="queueHint">Click presets above. They are applied in the order you pick them.</p>
+    <ul id="queue" class="list"></ul>
+    <label class="chk"><input type="checkbox" id="precomp" checked><span class="box"></span>Precompose after every preset</label>
+  </section>
+</main>
+
+<footer>
+  <div class="dock">
+    <button id="apply" class="btn big">Apply presets</button>
+    <p id="status" class="status"></p>
+  </div>
+</footer>
+
+<!-- Look panel -->
+<div class="drawer" id="look" hidden>
+  <div class="dhead"><span class="dtitle"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a9 9 0 100 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.8 1.8-1.8H17a4 4 0 004-4c0-4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7" r="1"/></svg> Look</span><button class="x" data-close="look" aria-label="Close">&#10005;</button></div>
+  <div class="dbody">
+    <div class="tiles" id="tiles"></div>
+
+    <h4>Your own colours <small>(drag to make the Yours theme)</small></h4>
+    <div class="sl"><label for="hFrom">From</label><input type="range" id="hFrom" min="0" max="360"><i class="sw" id="swFrom"></i></div>
+    <div class="sl"><label for="hTo">To</label><input type="range" id="hTo" min="0" max="360"><i class="sw" id="swTo"></i></div>
+
+    <h4>Panel</h4>
+    <div class="seg flat" id="segPanel" style="grid-template-columns:repeat(4,1fr)">
+      <button data-v="ae">After Effects</button><button data-v="black">Black</button><button data-v="midnight">Midnight</button><button data-v="tinted">Tinted</button>
+    </div>
+    <h4>Corners</h4>
+    <div class="seg flat" id="segCorners"><button data-v="round">Round</button><button data-v="square">Square</button></div>
+    <h4>Size</h4>
+    <div class="seg flat" id="segSize" style="grid-template-columns:repeat(3,1fr)"><button data-v="small">Small</button><button data-v="normal">Normal</button><button data-v="large">Large</button></div>
+  </div>
+</div>
+
+<!-- Settings panel -->
+<div class="drawer" id="settings" hidden>
+  <div class="dhead"><span class="dtitle">Settings</span><button class="x" data-close="settings" aria-label="Close">&#10005;</button></div>
+  <div class="dbody">
+    <h4>Updates</h4>
+    <p class="hint">Where Logan's Edit Helper looks for new versions (a folder URL that contains <code>version.json</code>).</p>
+    <input id="updUrl" type="text" spellcheck="false" placeholder="https://raw.githubusercontent.com/USER/REPO/main/">
+    <div class="setrow"><button id="chkNow" class="btn small">Check for updates</button><span id="chkMsg" class="hint"></span></div>
+    <p class="hint">Installed version: <b id="setVer"></b></p>
+  </div>
+</div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

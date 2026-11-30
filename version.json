@@ -1,0 +1,6 @@
+{
+  "version": "1.1.0",
+  "notes": "Look panel, animated logo, in-panel updates",
+  "restart": false,
+  "files": ["index.html", "css/style.css", "js/main.js", "jsx/host.jsx", "version.json"]
+}
